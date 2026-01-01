@@ -1,0 +1,14 @@
+To upgrade an ESXi Host with an Offline Zip Bundle: Patching ESXi host using Command Line
+
+1. Download the .zip file using the below kb article:
+VMware vSphere downloads, OEM custom images, patches and addons in the Broadcom Support Portal
+
+2. Upload the zip file to the ESXi datastore.
+
+3. List of available profiles within a path, use the command below:
+esxcli software sources profile list -d <location of ZIP file>
+
+4. Run to update the host:
+esxcli software profile update -p <profile name> -d <location of ZIP file> 
+
+5. Reboot the ESXi host.
